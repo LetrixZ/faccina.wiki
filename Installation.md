@@ -1,12 +1,10 @@
-# Installation
-
-## Binaries
+# Binaries
 
 You can get Faccina through the releases on [GitHub](https://github.com/LetrixZ/faccina/releases). Binaries are still experimental and it's recommended to run Faccina with the source code directly.
 
 You can also compile Faccina to a binary yourself. Just run `build.sh` (macOS/Linux) or `build.ps1` (Windows) after installing the dependencies with `bun install`.
 
-## From Source (recommended)
+# From Source (recommended)
 
 First you will need to clone the repository or get an [archive](https://github.com/LetrixZ/faccina/archive/refs/heads/main.zip).
 

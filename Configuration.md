@@ -1,12 +1,10 @@
-# Configuration
-
 Faccina uses a TOML-structured file for its configuration. By default, it will read the `config.toml` file that's in the root directory. You can change this by passing the environment variable `CONFIG_FILE`.
 
 The configuration is very extensive. I will be explaining every section while including the default values for every property.
 
 I will start with the basics.
 
-## Directories
+# Directories
 
 You can use this setting to indicate where Faccina will look for content to index and where it should store the generated thumbnails and other resampled images.
 
@@ -18,7 +16,7 @@ content = './content'
 images = './images'
 ```
 
-### Content directory
+## Content directory
 
 The content property indicates where it should look for the comic archives, CBZ and ZIP files.
 
@@ -54,7 +52,7 @@ Here's an example of a valid structure that the content directory can have:
 
 It's important that, entries that are not inside an archive, have anything to anchor them. This can either be a valid metadata file (`info.json`, `info.yaml`, `ComicInfo.xml`) or an empty `.faccina` file inside the folder alongside the images.
 
-### Images directory
+## Images directory
 
 The images property indicates where resampled images should be stored.
 
@@ -93,7 +91,7 @@ The first level of folders are asociated to an entry in the database and their n
 
 Every subfolder represents an image preset. See an explanation about this in the [images](#images) section.
 
-## Database
+# Database
 
 Faccina supports both SQLite and PostgreSQL. I recommend you stick to SQLite since it's more simpler and you don't need to have any extra dependencies. PostgreSQL should only be used if you're having performance issues with SQLite.
 
@@ -121,7 +119,7 @@ port = 5432
 
 All the properties here are self explanatory if you know how to use PostgreSQL.
 
-## Server
+# Server
 
 ```toml
 [server]
@@ -140,7 +138,7 @@ The auto unpack property indictes, when an original image is requested (either b
 
 I don't recommend you to enable this as this feature is not very well polished yet and haven't been thoughtfully tested. A better alternative would be to decompress the archives yourself in the content directory.
 
-## Site
+# Site
 
 This section involves settings for visual parts of the web app and feature availability for users.
 
@@ -176,7 +174,7 @@ secure_session_cookie = false
 
 There another two settings inside site
 
-### Site Admin
+## Site Admin
 
 ```toml
 [site.admin]
@@ -185,7 +183,7 @@ delete_require_confirmation = true
 
 At the moment, only this option is present. Is to indicate whether deleting a gallery from the web app should show a confirmation message.
 
-### Gallery Listing
+## Gallery Listing
 
 There are few settings that affect all gallery listings on the app:
 
@@ -201,7 +199,7 @@ use_default_tag_exclude = true
 
 The first two properties are self explanatory.
 
-#### Tag Weight
+### Tag Weight
 
 There is limited space for every gallery in the listing to show its tags, so you can configure what tag and type of tag will be show first.
 
@@ -251,7 +249,7 @@ ignore_case = false
 - Weight is an integer number that indicates how much importance this definition has.
 - Ignore case will make it so comparisons for the tag name ignore any casing. 'Comedy' would be treated the same as 'comedy' and 'COMEDY', etc.
 
-#### Tag Exclude
+### Tag Exclude
 
 The same way you can specify which tags to show first, you can also specify which task to hide from the gallery listing item. A common example is to hide the common parody tag 'Original' and 'Original Work', and other non-relevant tags like magazine, event or publisher.
 
@@ -275,6 +273,6 @@ namespace = 'publisher'
 
 The same definition of the properties as tag weights applies to tag exclude, with the exception of weight.
 
-## Images
+# Images
 
 TODO
