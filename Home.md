@@ -1,3 +1,0 @@
-# Faccina
-
-Documentation
